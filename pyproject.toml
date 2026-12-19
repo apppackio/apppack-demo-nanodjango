@@ -1,0 +1,17 @@
+[project]
+name = "apppack-demo-nanodjango"
+version = "0.1.0"
+description = "A small nanodjango demo app for AppPack"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "nanodjango==0.18.0",
+    "Django==6.1.4",
+    "gunicorn==27.0.1",
+    "dj-database-url==3.1.2",
+    "psycopg[binary]==3.3.10",
+    "whitenoise==6.12.0",
+]
+
+[tool.uv]
+package = false
