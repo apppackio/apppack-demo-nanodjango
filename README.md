@@ -18,11 +18,13 @@ The add-on sets `DATABASE_URL`, which the app reads with `dj-database-url`. The 
 ## Run locally
 
 ```shell
-uv venv && uv pip install -r requirements.txt
-.venv/bin/nanodjango manage app.py migrate
-.venv/bin/gunicorn app:app
+uv sync
+uv run nanodjango manage app.py migrate
+uv run gunicorn app:app
 ```
 
-Without `DATABASE_URL` it uses a local SQLite file. Run the tests with `.venv/bin/python -m unittest tests.py`.
+Without `DATABASE_URL` it uses a local SQLite file. Run the tests with `uv run python -m unittest tests.py`.
+
+Dependencies live in `pyproject.toml` and are locked in `uv.lock`. Add one with `uv add <package>`. The AppPack buildpack installs from `uv.lock`, and picks the Python version from `.python-version`.
 
 The migration in `migrations/` was generated with `nanodjango manage app.py makemigrations app`; regenerate it if you change the model.
